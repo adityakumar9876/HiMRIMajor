@@ -1,7 +1,13 @@
+
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "express",
   "buildCommand": "npm run build",
+  "functions": {
+    "index.js": {
+      "includeFiles": "public/**"
+    }
+  },
   "headers": [
     {
       "source": "/assets/(.*)",
@@ -21,11 +27,6 @@
         }
       ]
     }
-  ],
-  "rewrites": [
-    {
-      "source": "/",
-      "destination": "/index.html"
-    }
   ]
 }
+
